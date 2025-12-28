@@ -1,4 +1,4 @@
-#pragma once
+﻿#pragma once
 
 /**
  * ToJsonable.hpp - JSON 직렬화 전용 클래스

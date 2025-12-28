@@ -1,4 +1,4 @@
-#pragma once
+﻿#pragma once
 
 /**
  * JsonableBase.hpp - 기본 JSON 조작 구현 (완전 inline)

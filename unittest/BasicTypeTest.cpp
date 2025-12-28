@@ -1,4 +1,4 @@
-/**
+﻿/**
  * BasicTypeTest.cpp - 기본 타입 처리 및 JSON 변환 테스트
  * 
  * 테스트 영역:

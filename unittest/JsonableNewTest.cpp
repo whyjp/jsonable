@@ -1,4 +1,4 @@
-/**
+﻿/**
  * JsonableNewTest.cpp - 새로운 다중상속 구조 테스트 메인 파일
  * 
  * 다중상속 구조 (JsonableBase ← ToJsonable + FromJsonable ← Jsonable) 테스트

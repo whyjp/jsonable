@@ -1,4 +1,4 @@
-#pragma once
+﻿#pragma once
 
 /**
  * FromJsonable.hpp - JSON 역직렬화 전용 클래스

@@ -1,4 +1,4 @@
-/**
+﻿/**
  * ErrorHandlingTest.cpp - 오류 처리 및 예외 상황 테스트
  * 
  * 테스트 영역:

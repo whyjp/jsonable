@@ -1,4 +1,4 @@
-#pragma once
+﻿#pragma once
 
 /**
  * 다중상속 구조 사용 예제

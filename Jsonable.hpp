@@ -1,4 +1,4 @@
-#pragma once
+﻿#pragma once
 
 /**
  * Jsonable.hpp - 최종 사용자 인터페이스

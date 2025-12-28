@@ -1,4 +1,4 @@
-#pragma once
+﻿#pragma once
 
 /**
  * MultiInheritanceTest.hpp - 다중상속 구조 테스트

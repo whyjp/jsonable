@@ -1,4 +1,4 @@
-/**
+﻿/**
  * QuickInlineTest.cpp - 완전 inline 구조 빠른 테스트
  * 
  * 매크로 없이 단순히 #include "Jsonable.hpp"만으로 작동하는지 확인
