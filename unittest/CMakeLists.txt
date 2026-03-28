@@ -53,24 +53,44 @@ if(NOT GTest_FOUND)
     endif()
 endif()
 
+# JSON 백엔드 선택 옵션
+option(JSONABLE_USE_YYJSON "Use yyjson backend instead of RapidJSON" OFF)
+
 # Threads 라이브러리 찾기
 find_package(Threads REQUIRED)
 
-# 테스트 실행 파일 생성
-add_executable(jsonable_unittest
+# 소스 파일 목록
+set(UNITTEST_SOURCES
     JsonableNewTest.cpp
     BasicTypeTest.cpp
     ArrayTest.cpp
     InheritanceTest.cpp
     ErrorHandlingTest.cpp
-    # MultiInheritanceTest.hpp는 헤더 전용이므로 소스에 포함하지 않음
+    BenchmarkTest.cpp
 )
+
+# yyjson 백엔드 사용 시 yyjson.c 추가
+if(JSONABLE_USE_YYJSON)
+    list(APPEND UNITTEST_SOURCES ${CMAKE_CURRENT_SOURCE_DIR}/../yyjson/yyjson.c)
+    message(STATUS "JSON Backend: yyjson")
+else()
+    message(STATUS "JSON Backend: RapidJSON")
+endif()
+
+# 테스트 실행 파일 생성
+add_executable(jsonable_unittest ${UNITTEST_SOURCES})
 
 # 헤더 포함 디렉토리 설정
 target_include_directories(jsonable_unittest PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/..
-    ${CMAKE_CURRENT_SOURCE_DIR}/../rapidjson/include
 )
+
+if(JSONABLE_USE_YYJSON)
+    target_compile_definitions(jsonable_unittest PRIVATE JSONABLE_BACKEND_YYJSON)
+    target_include_directories(jsonable_unittest PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/..)
+else()
+    target_include_directories(jsonable_unittest PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/../rapidjson/include)
+endif()
 
 # GoogleTest 포함 경로 추가
 if(TARGET GTest::gtest)

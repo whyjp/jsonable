@@ -50,4 +50,8 @@ desktop.ini
 
 # Test results
 Testing/
-CTestTestfile.cmake 
+CTestTestfile.cmake unittest/build_rapidjson/
+unittest/build_yyjson/
+unittest/build_bench/
+unittest/build_before/
+unittest/cmake_test_discovery_*.json
