@@ -1,0 +1,48 @@
+Running benchmarks with backend: yyjson
+Build config: Release
+
+========================================
+  Benchmark Summary [yyjson]
+========================================
+
+--- Parse ---
+  Flat-Tiny                 Tiny       12.83 ms       1558263 ops/s     147.1 MB/s
+  Flat-Small               Small       11.44 ms        873851 ops/s     148.3 MB/s
+  Nested-Med              Medium       11.30 ms        442427 ops/s     603.8 MB/s
+  Flat-Large               Large       14.05 ms         71184 ops/s     313.2 MB/s
+  Flat-Huge                 Huge       42.80 ms          4673 ops/s     121.4 MB/s
+
+--- Serialize ---
+  Flat-Tiny                 Tiny      320.93 ms         62320 ops/s       5.9 MB/s
+  Flat-Small               Small      163.96 ms         60992 ops/s      10.4 MB/s
+  Nested-Med              Medium       90.82 ms         55057 ops/s      75.1 MB/s
+  Flat-Large               Large       26.45 ms         37806 ops/s     166.3 MB/s
+  Flat-Huge                 Huge       17.56 ms         11389 ops/s     295.8 MB/s
+
+--- Roundtrip ---
+  Flat-Tiny                 Tiny       16.53 ms        907617 ops/s      85.7 MB/s
+  Flat-Small               Small       13.60 ms        588400 ops/s      99.9 MB/s
+  Nested-Med              Medium       13.64 ms        219987 ops/s     300.2 MB/s
+  Flat-Large               Large       16.21 ms         49364 ops/s     217.2 MB/s
+  Flat-Huge                 Huge       33.36 ms          4496 ops/s     116.8 MB/s
+
+--- DOM ---
+  Build-Flat               Small        6.50 ms       1538580 ops/s
+  Build-Nested            Medium       15.04 ms        332343 ops/s
+  DeepCopy-Small           Small       92.56 ms         54021 ops/s
+  DeepCopy-Large           Large       24.45 ms         20451 ops/s
+  SetGet-Cycle             Small       21.94 ms        455776 ops/s
+
+--- RandomAccess ---
+  5keys-First               Tiny        1.51 ms      13257325 ops/s    1112.6 MB/s
+  5keys-Last                Tiny        1.40 ms      14333835 ops/s    1202.9 MB/s
+  5keys-AllSeq              Tiny        6.59 ms       3034855 ops/s     254.7 MB/s
+  20keys-First             Small        2.33 ms       4297379 ops/s    1405.7 MB/s
+  20keys-Mid               Small        2.36 ms       4231013 ops/s    1384.0 MB/s
+  20keys-Last              Small        2.37 ms       4216918 ops/s    1379.4 MB/s
+  20keys-Scatter           Small       23.52 ms        425159 ops/s     139.1 MB/s
+  100keys-First           Medium        0.13 ms      37907506 ops/s   62939.6 MB/s
+  100keys-Mid             Medium        5.48 ms        911976 ops/s    1514.2 MB/s
+  100keys-Last            Medium       10.51 ms        475864 ops/s     790.1 MB/s
+  100keys-Worst           Medium      215.70 ms         23180 ops/s      38.5 MB/s
+

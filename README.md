@@ -344,6 +344,46 @@ jsonable/
 - ⚡ **컴파일 타임 최적화**: Template 특수화 활용
 - 🔧 **API 단순화**: 함수 포인터 오버헤드 제거로 성능 향상
 - 📈 **직접 처리**: Begin/End 방식으로 중간 레이어 제거
+- 🔄 **듀얼 백엔드**: RapidJSON / yyjson 선택 가능 (CMake 옵션)
+
+### 📊 벤치마크 결과 요약 (RapidJSON vs yyjson)
+
+> 전체 벤치마크 결과: [docs/BENCHMARK.md](docs/BENCHMARK.md)
+
+5가지 카테고리(Parse, Serialize, Roundtrip, DOM, RandomAccess)에 대해 다양한 데이터 크기별로 측정한 결과:
+
+| 카테고리 | RapidJSON 승 | yyjson 승 | 무승부 |
+|----------|------------:|----------:|-------:|
+| Parse (읽기) | 0 | 4 | 1 |
+| Serialize (쓰기) | 3 | 2 | 0 |
+| Roundtrip | 0 | 4 | 1 |
+| DOM 조작 | 1 | 3 | 1 |
+| Random Access | 7 | 4 | 0 |
+| **합계** | **11** | **17** | **3** |
+
+**주요 발견:**
+- **파싱**: yyjson이 1.4~1.9x 빠름 (SIMD 최적화 C 파서)
+- **직렬화**: RapidJSON이 소형 flat 객체에서 15~18x 빠름, yyjson은 중첩 구조에서 우세
+- **라운드트립**: yyjson이 1.3~2.3x 빠름 (파싱 우위가 지배적)
+- **랜덤 액세스**: RapidJSON이 소형 객체에서 2~3x 빠름 (연속 메모리 캐시 효율)
+
+| 사용 사례 | 권장 백엔드 |
+|----------|------------|
+| 파싱 중심 워크로드 | **yyjson** |
+| 소형 객체 직렬화 | **RapidJSON** |
+| 중첩 구조 생성 | **yyjson** |
+| 빈번한 키 검색 | **RapidJSON** |
+| 범용 / 균형 | **yyjson** |
+
+벤치마크 재현:
+```bash
+cd benchmark && mkdir -p build && cd build
+cmake .. -DCMAKE_BUILD_TYPE=Release
+cmake --build . --config Release
+./Release/bench_rapidjson > results_rapidjson.csv
+./Release/bench_yyjson > results_yyjson.csv
+python3 ../generate_report.py
+```
 
 ## 🔒 보안 및 안전성
 
@@ -383,6 +423,7 @@ jsonable/
 ## 🙏 감사의 말
 
 - [RapidJSON](https://rapidjson.org/) - 빠르고 안정적인 JSON 파싱 라이브러리
+- [yyjson](https://github.com/ibireme/yyjson) - 고성능 C JSON 라이브러리
 - [GoogleTest](https://github.com/google/googletest) - 포괄적인 C++ 테스트 프레임워크
 
 ---
